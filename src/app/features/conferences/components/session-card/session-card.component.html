@@ -1,0 +1,29 @@
+<article class="session-card">
+    <h3>{{ session().title }}</h3>
+    <p> {{ session().description }} </p>
+
+    <p>
+        <strong>Time:</strong>
+        {{ session().startTime }}
+        -
+        {{ session().endTime }}
+    </p>
+
+    <p>
+        <strong>Available seats:</strong>
+        {{ session().availableSeats }}
+    </p>
+
+    @if (selected()){
+        <button type="button" (click)="removeSession.emit(session().id)">
+            Remove Session
+        </button>
+    }
+    @else {
+        <button type="button" (click)="addSession.emit(session().id)">
+            Add Session
+        </button>
+    }
+
+
+</article>
